@@ -1,0 +1,30 @@
+name: interviewmate-platform
+
+include:
+  # -------- Core Infra --------
+  - docker-compose.infra.yml          # mysql, redis, kafka, mongo
+  - eureka-server\eureka-server\docker-compose.eureka.yml        # service discovery
+  - config-server\docker-compose.config.yaml
+
+  # -------- Entry Point --------
+  - api-gateway\api-gateway\docker-compose.gateway.yml        
+  - nginx\docker-compose.nginx.yml # ONLY exposed service
+
+  # -------- Business Services --------
+  - user-service\user-service\docker-compose.user.yml
+  - resume-service\resume-service\docker-compose.resume.yml
+  - resume-service-ai\docker-compose.resume-service.yml
+  # - coding-service\coding-service\docker-compose.coding.yml
+  - notification-service\notification-service\docker-compose.notification.yml
+  - interview-service\interview-service\docker-compose.interview.yml
+
+  # -------- Judge / Execution Engine --------
+  # - judge0\docker-compose.judge0.yml
+  # - judge-worker\judge-worker\docker-compose.judge-worker.yml
+
+  # -------- Interview Services --------
+  - interview-service-ai\AudioAnswerConverterService\docker-compose.audio-answer-converter.yml
+  - interview-service-ai\BehavioralAnalysisService\docker-compose.behavioral-analysis.yml
+  - interview-service-ai\InterviewQuestionService\docker-compose.interview-question.yml
+  - interview-service-ai\InterviewReportService\docker-compose.interview-report.yml
+  - interview-service-ai\VideoAudioSeperatorService\docker-compose.video-audiio-seperator.yml
